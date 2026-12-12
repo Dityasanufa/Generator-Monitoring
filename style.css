@@ -1,0 +1,433 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body, html {
+  height: 100%;
+  background-color: #090d16;
+  color: #e2e8f0;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* SIDEBAR DARK MODERN */
+.sidebar {
+  width: 375px;
+  min-width: 350px;
+  background: linear-gradient(180deg, #0f172a 0%, #0b1120 100%);
+  border-right: 1px solid #1e293b;
+  padding: 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #1e293b;
+}
+
+.logo-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.4);
+}
+
+.app-header h1 {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #f8fafc;
+}
+
+.sub-header {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* STATUS CARD */
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition: all 0.25s ease;
+}
+
+.status-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 10px #ffffff;
+  flex-shrink: 0;
+}
+
+.status-normal {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #ffffff;
+}
+.status-warning {
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  color: #0f172a;
+}
+.status-alarm {
+  background: linear-gradient(135deg, #b91c1c, #ef4444);
+  color: #ffffff;
+  animation: pulseAlarm 0.9s infinite alternate;
+}
+.status-stop {
+  background: linear-gradient(135deg, #334155, #475569);
+  color: #cbd5e1;
+}
+
+@keyframes pulseAlarm {
+  from { box-shadow: 0 0 8px rgba(239, 68, 68, 0.4); }
+  to { box-shadow: 0 0 22px rgba(239, 68, 68, 0.95); }
+}
+
+.status-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  opacity: 0.9;
+}
+
+.status-value {
+  font-size: 18px;
+  font-weight: 800;
+  margin-top: 1px;
+}
+
+/* PANEL CARD */
+.panel-card {
+  background: rgba(30, 41, 59, 0.55);
+  backdrop-filter: blur(8px);
+  border: 1px solid #1e293b;
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.panel-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+
+.input-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 7px 9px;
+  background-color: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+  border-color: #38bdf8;
+}
+
+.button-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.btn {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+.btn:hover { opacity: 0.9; }
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: #0284c7; color: #ffffff; }
+.btn-warning { background: #f59e0b; color: #0f172a; }
+.btn-danger { background: #ef4444; color: #ffffff; }
+
+.slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #1e293b;
+}
+
+.slider-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+input[type="range"] {
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+/* TELEMETRI & KALKULASI */
+.calc-item {
+  padding: 9px 0;
+  border-bottom: 1px solid #1e293b;
+}
+
+.calc-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.calc-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.calc-result {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 4px 0 6px;
+}
+
+.text-cyan { color: #38bdf8; }
+.text-rose { color: #fb7185; }
+.text-amber { color: #fbbf24; }
+.text-emerald { color: #34d399; }
+
+.highlight-badge {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  margin: 6px 0;
+}
+
+.badge-green { background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; color: #6ee7b7; }
+.badge-yellow { background: rgba(245, 158, 11, 0.2); border: 1px solid #f59e0b; color: #fcd34d; }
+.badge-red { background: rgba(239, 68, 68, 0.25); border: 1px solid #ef4444; color: #fca5a5; }
+
+.calc-percent {
+  font-size: 20px;
+  font-weight: 800;
+  text-align: right;
+  margin: 2px 0 6px;
+}
+
+.formula-box {
+  background-color: #090d16;
+  border: 1px solid #1e293b;
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 11.5px;
+  color: #94a3b8;
+  overflow-x: auto;
+}
+
+/* AREA VISUALISASI KANAN */
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #090d16;
+}
+
+.top-bar {
+  height: 46px;
+  background-color: #0f172a;
+  border-bottom: 1px solid #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+}
+
+.cam-presets {
+  display: flex;
+  gap: 6px;
+}
+
+.tab-btn {
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid #1e293b;
+  background: #1e293b;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab-btn.active {
+  background-color: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.tab-btn:hover {
+  border-color: #38bdf8;
+}
+
+.clock-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.viewport-top {
+  position: relative;
+  flex: 1.45;
+  background: radial-gradient(circle at 50% 45%, #172554 0%, #090d16 75%);
+  border-bottom: 1px solid #1e293b;
+  overflow: hidden;
+}
+
+.viewport-bottom {
+  position: relative;
+  flex: 0.95;
+  background-color: #0b1120;
+  overflow: hidden;
+}
+
+.view-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(6px);
+  border: 1px solid #334155;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e2e8f0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-left: 8px;
+  margin-right: 4px;
+}
+.dot-red { background: #fb7185; box-shadow: 0 0 6px #fb7185; }
+.dot-blue { background: #38bdf8; box-shadow: 0 0 6px #38bdf8; }
+.dot-green { background: #34d399; box-shadow: 0 0 6px #34d399; }
+
+/* HUD KARTU MENGAMBANG DI VIEWPORT 3D */
+.hud-grid {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.hud-card {
+  flex: 1;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-title {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #94a3b8;
+  letter-spacing: 0.6px;
+}
+
+.hud-num {
+  font-size: 17px;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.hud-num small {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+#trendCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
